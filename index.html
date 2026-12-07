@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colom Restaurant | Authentic Spanish Cuisine in Barcelona</title>
+    <!-- Google Fonts: Playfair Display for headings, Lato for body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & BASE STYLES --- */
+        :root {
+            --terracotta: #D35400;
+            --olive-green: #4A5D23;
+            --warm-white: #FDFBF7;
+            --charcoal: #333333;
+            --light-grey: #EAE6DF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--warm-white);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--terracotta);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: var(--olive-green);
+            transform: translateY(-2px);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: var(--warm-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--olive-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1515443961218-a51367888e4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px; /* Offset for fixed nav */
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--olive-green);
+            margin-bottom: 20px;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--terracotta);
+            margin: 0 auto 40px auto;
+        }
+
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* --- MENU SECTION --- */
+        #menu {
+            background-color: var(--light-grey);
+            padding: 100px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .menu-item {
+            background: var(--warm-white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+
+        .menu-header h3 {
+            font-size: 1.3rem;
+            color: var(--olive-green);
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--terracotta);
+            font-size: 1.2rem;
+        }
+
+        /* --- GALLERY SECTION --- */
+        #gallery {
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- FOOTER / CONTACT --- */
+        footer {
+            background-color: var(--charcoal);
+            color: white;
+            padding: 80px 0 30px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            color: var(--terracotta);
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            color: #ddd;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 200px;
+            border: 0;
+            border-radius: 4px;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            #hero h1 {
+                font-size: 2.8rem;
+            }
+            #hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">Colom Restaurant</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:+34933018529" class="btn">Call to Reserve</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="container">
+            <h1>Authentic Flavors in the Heart of Barcelona</h1>
+            <p>Experience the vibrant culinary heritage of Ciutat Vella.</p>
+            <a href="#menu" class="btn">View Our Menu</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2 class="section-title">Welcome to Colom</h2>
+        <div class="section-divider"></div>
+        <p>Located right in the heart of Barcelona's historic Ciutat Vella (Gothic Quarter), Colom Restaurant is a culinary haven where traditional Catalan and Spanish flavors come alive. For generations, we have served locals and travelers alike with cherished recipes, pouring our passion into every tapas dish and paella pan. Step inside our warm, rustic dining room, enjoy a glass of local wine, and experience the authentic soul of Mediterranean gastronomy.</p>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Menu Highlights</h2>
+            <div class="section-divider"></div>
+            
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <h3>Traditional Seafood Paella</h3>
+                        <span class="price">€18.50</span>
+                    </div>
+                    <p>Fresh Mediterranean prawns, mussels, and calamari simmered slowly in rich, saffron-infused bomba rice.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <h3>Patatas Bravas</h3>
+                        <span class="price">€6.50</span>
+                    </div>
+                    <p>Crispy, golden-fried potatoes topped generously with our signature spicy brava sauce and creamy garlic aioli.</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <h3>Jamón Ibérico de Bellota</h3>
+                        <span class="price">€14.00</span>
+                    </div>
+                    <p>Premium acorn-fed Iberian ham, thinly sliced and served with warm artisan bread and crushed tomatoes.</p>
+                </div>
+                <!-- Item 4 -->
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <h3>Gambas al Ajillo</h3>
+                        <span class="price">€12.00</span>
+                    </div>
+                    <p>Sizzling plump prawns cooked in premium extra virgin olive oil, toasted garlic, and a hint of fiery chili.</p>
+                </div>
+                <!-- Item 5 -->
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <h3>Crema Catalana</h3>
+                        <span class="price">€5.50</span>
+                    </div>
+                    <p>The beloved classic Catalan dessert featuring a silky citrus-infused custard base and a crisp, caramelized sugar crust.</p>
+                </div>
+                <!-- Item 6 -->
+                <div class="menu-item">
+                    <div class="menu-header">
+                        <h3>Sangria de la Casa</h3>
+                        <span class="price">€16.00</span>
+                    </div>
+                    <p>A refreshing pitcher of our house-made sangria, blending local red wine, fresh seasonal fruits, and a hint of brandy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="container">
+        <h2 class="section-title" style="text-align: center;">Our Gallery</h2>
+        <div class="section-divider"></div>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1534080564583-6be75777b70a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fresh Seafood Paella">
+            <img src="https://images.unsplash.com/photo-1541524314488-823bd8eb88f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spanish Tapas selection">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior">
+            <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chef preparing food">
+            <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pouring Wine">
+            <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rustic Dining Setting">
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>Colom Restaurant</h3>
+                <p>Experience the heart of Catalan cuisine in a warm, traditional atmosphere.</p>
+                <br>
+                <p><strong>Phone:</strong> +34 933 01 85 29</p>
+                <p><strong>Email:</strong> info@colomrestaurant.placeholder.com</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Location & Hours</h3>
+                <p>Carrer dels Escudellers, 33</p>
+                <p>Ciutat Vella, 08002</p>
+                <p>Barcelona, Spain</p>
+                <br>
+                <p><strong>Monday - Sunday:</strong></p>
+                <p>12:00 PM - 11:30 PM</p>
+            </div>
+
+            <div class="footer-col map-container">
+                <h3>Find Us</h3>
+                <!-- Placeholder Google Map Embed directed roughly to the address provided -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.633446051786!2d2.174154815426188!3d41.38002167926447!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a2f8c0499015%3A0x6bfa9e3381aeb9eb!2sCarrer%20dels%20Escudellers%2C%2033%2C%2008002%20Barcelona%2C%20Spain!5e0!3m2!1sen!2sus!4v1683141150000!5m2!1sen!2sus" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        <div class="copyright container">
+            <p>&copy; 2023 Colom Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
